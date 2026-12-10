@@ -1,6 +1,6 @@
 ---
 name: writing-workflow
-description: The user's own workflow for writing papers, reports and 文书 (section-by-section drafting, glossary, numbers ledger, the user writes the conclusions, figure rules). Runs only when the user types /writing-workflow.
+description: "The user's own workflow for writing papers, reports and 文书 (section-by-section drafting, glossary, numbers ledger, the user writes the conclusions, figure rules). Use it ONLY when the user explicitly invokes it by name (/writing-workflow, $writing-workflow, or asks for the writing-workflow skill). Never start it on your own for other writing tasks."
 disable-model-invocation: true
 ---
 
@@ -12,9 +12,11 @@ because the user is the author who answers for it.
 
 ## When this applies
 
-Only when the user invokes this skill. Do not start it on your own, and do not apply its rules
-to a writing task in which the user did not invoke it. Once invoked, it holds for that writing
-job until the user says otherwise.
+Only when the user explicitly invokes this skill: `/writing-workflow` in Claude Code or
+Antigravity, `$writing-workflow` in Codex, or by asking for the writing-workflow skill by name.
+Do not start it on your own, even when a task looks like writing, and do not apply its rules to
+a writing task in which the user did not invoke it. Once invoked, it holds for that writing job
+until the user says otherwise.
 
 ## Step 1: ask the user for two things
 
@@ -34,8 +36,9 @@ reference article, ask whether to go on without style calibration.
 
 ## When a rule here conflicts with something else
 
-Other skills (for example ones that draft a conclusion or generate a schematic), CLAUDE.md
-files, memory, or an instruction in the conversation may point the other way. When that
+Other skills (for example ones that draft a conclusion or generate a schematic), project
+instruction files (CLAUDE.md, AGENTS.md, GEMINI.md and the like), memory, or an instruction in
+the conversation may point the other way. When that
 happens, do not settle it yourself in either direction. Stop on that point, tell the user which
 two rules conflict and what each would have you do, and let them decide. Keep working on the
 parts the conflict does not touch. Apply the user's decision for the rest of this writing job
@@ -80,10 +83,12 @@ While writing:
 - Do not say the same thing twice in different words.
 - Use one term per concept, the one in the glossary, for the whole document.
 
-After each section, check it against the glossary:
+After each section, check it against the glossary with the script bundled in this skill's
+folder (the folder that holds this SKILL.md; give the script's full path when the working
+directory is elsewhere):
 
 ```
-python scripts/check_terms.py <glossary.md> <draft file> [more draft files]
+python <this skill's folder>/scripts/check_terms.py <glossary.md> <draft file> [more draft files]
 ```
 
 The script lists every banned synonym it finds with file and line. Fix them or ask the user.
@@ -137,3 +142,5 @@ anchors theirs.
 - [assets/numbers-ledger.md](assets/numbers-ledger.md): numbers ledger template.
 - [assets/style-notes.md](assets/style-notes.md): style notes template.
 - [scripts/check_terms.py](scripts/check_terms.py): finds banned synonyms in draft files.
+- [agents/openai.yaml](agents/openai.yaml): tells Codex not to start this skill on its own
+  (`allow_implicit_invocation: false`). Other tools ignore it.
