@@ -84,7 +84,7 @@ The agent asks for your reading first and gives its own afterwards, so that its 
   | Palette | Best for | Categorical colours |
   |---|---|---|
   | A, pink and blue (default) | up to four groups; figures mixing bars or violins with lines | fills `#8AB2D1` `#EBB3CF` `#F3E19C` `#A9D9BB`, lines `#337BAC` `#DF81A5` `#F09B00` `#005F73`, grey `#D5D1D1` / `#808080` |
-  | B, NPG | five groups; the safest for colour-blind readers | `#E64B35` `#4DBBD5` `#3C5488` `#F39B7F` `#8491B4`, grey `#808080` |
+  | B, NPG | five groups; one colour per group, dark enough for both fills and lines | `#E64B35` `#4DBBD5` `#3C5488` `#F39B7F` `#8491B4`, grey `#808080` |
   | C, high contrast | two or three overlapping lines; ordered series | `#016171` `#F09B00` `#AE2012`; ordered `#005F73` → `#9C2327` (six steps) |
 
   All three share the highlight (`#E9687A` against grey), sequential (`#D5E8F1` → `#337BAC`), diverging (`#5293C9` → white → `#DF81A5`) and schematic colours (`#FDF5F1` `#BBD1E7` `#6D8BC3` `#E9B6BE` `#F3E19C`). `assets/figure-style.mplstyle` applies the fonts, sizes and the chosen palette's line colours to matplotlib.

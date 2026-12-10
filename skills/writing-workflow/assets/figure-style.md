@@ -26,7 +26,7 @@ How to recommend one (the agent recommends, the user chooses):
    areas or mostly lines.
 2. Recommend:
    - up to four unordered groups → **A**;
-   - five unordered groups, or the user wants the safest choice for colour-blind readers → **B**;
+   - five unordered groups, or figures that need one colour per group for both fills and lines → **B**;
    - two or three series drawn as lines that overlap, or groups that are ordered → **C**;
    - more than five groups → none fits; suggest splitting the figure or merging groups, and ask.
 3. Show the user the candidate palettes with one line on why, and wait for the choice. Write the
