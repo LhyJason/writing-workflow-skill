@@ -33,7 +33,7 @@ Once invoked, the rules hold for that writing job until you say otherwise.
 
 - **a glossary** for this piece of writing;
 - **one or more reference articles** to calibrate the style against, and whether each is a reference for structure, expression or content;
-- if there will be figures, **a figure style** (colours, fonts, sizes), or the go-ahead to use the bundled default.
+- if there will be figures, whether there is **a figure style** of your own (colours, fonts, sizes); if not, it recommends one of the bundled palettes later.
 
 The agent does not go looking for a glossary or make one up, because terms it invented would not be terms you chose. If you have no glossary yet, it can draft one from your materials for you to correct and approve.
 
@@ -79,13 +79,15 @@ The agent asks for your reading first and gives its own afterwards, so that its 
 
 - **Motivation figures and flowcharts**: delivered as editable vector graphics so you can adjust them and give the final approval. For now they are built from native PowerPoint shapes and text boxes (never a pasted picture) and exported to PDF for LaTeX.
 - **Evidence figures** (result plots, screenshots, photos): never made with an image-generation model, and no data point is ever hand-drawn or altered. A result plot comes only from a plotting script run on the real data, and the script and data path are kept with the figure. Screenshots and photos come only from your uploads and go in unmodified.
-- **Colours**: every colour comes from the project's figure style file, and the same concept has the same colour in every figure, plots and PPT schematics alike. The skill ships a default, palette A (pink and blue), checked for contrast on white and under colour-blindness simulation:
-  - categorical: four slots plus grey, each with a light colour for fills and a dark one for lines and points (fills `#8AB2D1` `#EBB3CF` `#F3E19C` `#A9D9BB` `#D5D1D1`; lines `#337BAC` `#DF81A5` `#F09B00` `#005F73` `#808080`);
-  - highlight `#E9687A` against grey `#D5D1D1`;
-  - sequential `#D5E8F1` → `#337BAC`, diverging `#5293C9` → white → `#DF81A5`;
-  - schematics `#FDF5F1` `#BBD1E7` `#6D8BC3` `#E9B6BE` `#F3E19C`.
+- **Colours**: every colour comes from the project's figure style file, and the same concept has the same colour in every figure, plots and PPT schematics alike. The skill bundles three palettes, taken from published figures and checked for contrast on white and under colour-blindness simulation. The agent looks at the figures the document needs (how many groups, whether they are ordered, fills or lines), recommends one, and you choose; one document uses one palette. You can also bring your own colours instead.
 
-  `assets/figure-style.mplstyle` applies the line colours, font and sizes to matplotlib. Replace the defaults with your own in `assets/figure-style.md` before the first figure.
+  | Palette | Best for | Categorical colours |
+  |---|---|---|
+  | A, pink and blue (default) | up to four groups; figures mixing bars or violins with lines | fills `#8AB2D1` `#EBB3CF` `#F3E19C` `#A9D9BB`, lines `#337BAC` `#DF81A5` `#F09B00` `#005F73`, grey `#D5D1D1` / `#808080` |
+  | B, NPG | five groups; the safest for colour-blind readers | `#E64B35` `#4DBBD5` `#3C5488` `#F39B7F` `#8491B4`, grey `#808080` |
+  | C, high contrast | two or three overlapping lines; ordered series | `#016171` `#F09B00` `#AE2012`; ordered `#005F73` → `#9C2327` (six steps) |
+
+  All three share the highlight (`#E9687A` against grey), sequential (`#D5E8F1` → `#337BAC`), diverging (`#5293C9` → white → `#DF81A5`) and schematic colours (`#FDF5F1` `#BBD1E7` `#6D8BC3` `#E9B6BE` `#F3E19C`). `assets/figure-style.mplstyle` applies the fonts, sizes and the chosen palette's line colours to matplotlib.
 
 ## When rules conflict
 
@@ -132,8 +134,8 @@ skills/writing-workflow/
 ├── agents/
 │   └── openai.yaml          # Codex only: no automatic invocation
 ├── assets/
-│   ├── figure-style.md      # figure style: palette A, rules, sizes
-│   ├── figure-style.mplstyle # the same defaults for matplotlib
+│   ├── figure-style.md      # figure style: three palettes, rules, sizes
+│   ├── figure-style.mplstyle # fonts, sizes, colour cycles for matplotlib
 │   ├── glossary.md          # glossary template
 │   ├── numbers-ledger.md    # numbers ledger template
 │   └── style-notes.md       # style notes template

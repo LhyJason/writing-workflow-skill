@@ -1,9 +1,16 @@
-# Figure style for matplotlib: palette A (see figure-style.md).
+# Figure style for matplotlib (see figure-style.md).
 # Use: plt.style.use("figure-style.mplstyle")
 # Hex colours are written without "#", which starts a comment in this file.
 
-# Line and point colours: slots 1-4, then grey for other/baseline
+# Line and point colours. Keep exactly one axes.prop_cycle line: the chosen palette's.
+# Palette A, pink and blue (default): slots 1-4, then grey for other/baseline
 axes.prop_cycle: cycler('color', ['337BAC', 'DF81A5', 'F09B00', '005F73', '808080'])
+# Palette B, NPG: slots 1-5, then grey
+# axes.prop_cycle: cycler('color', ['E64B35', '4DBBD5', '3C5488', 'F39B7F', '8491B4', '808080'])
+# Palette C, high contrast, up to three groups, then grey
+# axes.prop_cycle: cycler('color', ['016171', 'F09B00', 'AE2012', '808080'])
+# Palette C, ordered series, low to high
+# axes.prop_cycle: cycler('color', ['005F73', '0A9396', 'EE9B00', 'CA6702', 'BE450D', '9C2327'])
 
 # Text
 font.family: sans-serif

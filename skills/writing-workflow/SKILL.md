@@ -28,8 +28,8 @@ Before drafting anything, ask the user for:
 In the same message, ask what the reference is for (structure, expression, or content, since
 each is used differently), and what is being written and for whom, if that is not already clear.
 If the document will have figures, also ask whether it has a figure style of its own (colours,
-fonts, sizes, for example from the venue or an earlier paper) or should use the default in
-[assets/figure-style.md](assets/figure-style.md).
+fonts, sizes, for example from the venue or an earlier paper). If it has none, the palette is
+chosen in step 2 from the three bundled in [assets/figure-style.md](assets/figure-style.md).
 
 Wait for the answer. Do not go looking for a glossary or a reference yourself and do not make
 one up: a glossary you invented would fix terms the user never chose. If the user has no
@@ -62,9 +62,13 @@ and do not treat it as a standing rule afterwards.
   file it comes from. Take numbers for the text only from the ledger. Earlier notes and
   conversations can hold values that were corrected later.
 - **Figure style.** Copy [assets/figure-style.md](assets/figure-style.md) and
-  [assets/figure-style.mplstyle](assets/figure-style.mplstyle) into the project, with the user's
-  own colours in place of the default if they gave any. Ask the user which concepts that recur
-  across figures get which colour slot, and record it in the file's concept table.
+  [assets/figure-style.mplstyle](assets/figure-style.mplstyle) into the project. If the user
+  gave colours of their own, put them in place of the bundled palettes. Otherwise recommend one
+  of the three bundled palettes (A pink and blue, B NPG, C high contrast) by the rules in the
+  file's "Choosing a palette" section: say which one you recommend and why, in one line each for
+  the candidates, and let the user choose. Record the choice at the top of the file and set the
+  matching colour cycle in the `.mplstyle`. Then ask which concepts that recur across figures get
+  which colour slot, and record that in the file's concept table.
 
 Keep the glossary, style notes, ledger and figure style as files in the project, next to the
 manuscript.
@@ -147,8 +151,10 @@ anchors theirs.
     figure needs a colour the file does not have, ask the user and add it to the file first.
   - The same concept has the same colour in every figure, plots and schematics alike, as the
     same concept has the same term in the text.
-  - Follow the rules in the file's "Rules" section: at most four categories plus grey, light
-    colours for fills only, never colour as the only carrier of information.
+  - Follow the rules in the file's "Rules" section: no more categories than the chosen palette
+    has, light colours for fills only, never colour as the only carrier of information.
+  - One document uses one palette. Do not switch palettes between figures; if a figure does not
+    fit the chosen palette, ask the user.
   - Before handing over a figure, check it in greyscale and point out anything that only colour
     separates.
 
@@ -158,11 +164,11 @@ anchors theirs.
   `check_terms.py` reads.
 - [assets/numbers-ledger.md](assets/numbers-ledger.md): numbers ledger template.
 - [assets/style-notes.md](assets/style-notes.md): style notes template.
-- [assets/figure-style.md](assets/figure-style.md): figure style template, filled in with the
-  default palette (palette A, pink and blue): colour slots, highlight, sequential and diverging
-  scales, schematic colours, rules, sizes.
-- [assets/figure-style.mplstyle](assets/figure-style.mplstyle): the same defaults for matplotlib
-  (`plt.style.use(...)`).
+- [assets/figure-style.md](assets/figure-style.md): figure style template with three palettes to
+  choose from (A pink and blue, the default; B NPG; C high contrast), rules for recommending one,
+  shared highlight, sequential, diverging and schematic colours, colour rules and sizes.
+- [assets/figure-style.mplstyle](assets/figure-style.mplstyle): fonts, sizes and export settings
+  for matplotlib (`plt.style.use(...)`), with a colour cycle for each palette (A active).
 - [scripts/check_terms.py](scripts/check_terms.py): finds banned synonyms in draft files.
 - [agents/openai.yaml](agents/openai.yaml): tells Codex not to start this skill on its own
   (`allow_implicit_invocation: false`). Other tools ignore it.
