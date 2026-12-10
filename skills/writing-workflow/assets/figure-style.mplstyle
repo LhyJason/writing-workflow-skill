@@ -1,0 +1,50 @@
+# Figure style for matplotlib: palette A (see figure-style.md).
+# Use: plt.style.use("figure-style.mplstyle")
+# Hex colours are written without "#", which starts a comment in this file.
+
+# Line and point colours: slots 1-4, then grey for other/baseline
+axes.prop_cycle: cycler('color', ['337BAC', 'DF81A5', 'F09B00', '005F73', '808080'])
+
+# Text
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, DejaVu Sans
+font.size: 8
+axes.titlesize: 8
+axes.labelsize: 8
+xtick.labelsize: 7
+ytick.labelsize: 7
+legend.fontsize: 7
+
+# Size: single-column width
+figure.figsize: 3.5, 2.6
+figure.dpi: 150
+
+# Axes
+axes.spines.top: False
+axes.spines.right: False
+axes.linewidth: 0.8
+axes.edgecolor: 333333
+axes.labelcolor: 333333
+xtick.color: 333333
+ytick.color: 333333
+xtick.major.width: 0.8
+ytick.major.width: 0.8
+axes.grid: False
+
+# Lines and markers
+lines.linewidth: 1.5
+lines.markersize: 4
+errorbar.capsize: 2
+patch.linewidth: 0.5
+hatch.color: 808080
+
+# Legend
+legend.frameon: False
+
+# Export: vector PDF with fonts kept as text, 300 dpi for raster
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.02
+savefig.transparent: False
+pdf.fonttype: 42
+ps.fonttype: 42
